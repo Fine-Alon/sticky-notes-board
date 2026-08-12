@@ -1,0 +1,23 @@
+<div cdkDropList cdkDropListOrientation="mixed" (cdkDropListDropped)="onDrop($event)"
+  class="min-h-screen bg-slate-100 p-8 grid grid-cols-4 grid-rows-3 gap-6 relative">
+
+  <!-- blur -->
+  @if (selectedNoteId !== null) {
+  <div class="fixed inset-0 bg-slate-900/10 backdrop-blur-sm z-40 transition-all" (click)="closeMenu()"></div>
+  }
+
+  <!-- cards generation-->
+  @for (note of notes$ | async; track note.id){
+  @if(note.isEmpty) {
+  <div cdkDrag class="aspect-square border-2 border-dashed border-gray-200/50 rounded-lg"></div>
+  } @else {
+  <div cdkDrag (click)="onSelectNote(note.id)" [class.z-50]="selectedNoteId === note.id"
+    [class]="note.color + ' ' + note.rotation + ' relative p-4 shadow-md aspect-square flex flex-col justify-between transform hover:shadow-lg transition-all cursor-pointer'">
+
+    <!-- NOTE -->
+    <app-note class="h-full flex flex-col" [isSelected]="selectedNoteId === note.id" [note]="note"></app-note>
+  </div>
+  }
+  }
+
+</div>

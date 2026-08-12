@@ -1,0 +1,20 @@
+<!-- note text -->
+@if(isEditing){
+<textarea #textInput
+  class="w-full h-full bg-white/80 p-2 rounded resize-none focus:outline-none focus:ring-2 focus:ring-purple-400 text-gray-800 font-medium"
+  (click)="$event.stopPropagation()" (blur)="onEditNoteDone(textInput.value, note.color)">{{note.text}}</textarea>
+} @else {
+<p class="text-gray-800 font-medium">{{ note.text }}</p>
+}
+
+<!-- side menu -->
+@if(isSelected){
+<app-note-menu [isColorPaletteOpen]="isColorPaletteOpen" (paletteToggled)="onColorPaletteOpen($event)"
+  (colorSelected)="onEditNoteDone(note.text, $event)" (editTriggered)="onEditNote($event)"></app-note-menu>
+}
+
+<!-- Bottom of the card -->
+<div class="flex justify-between items-center text-xs text-gray-600 mt-auto pt-2">
+  <span>{{ note.createdAt | date:'dd MMM yyyy'}}</span>
+  <button (click)="onDelete($event)" class="hover:text-red-600 font-bold" title="Remove">✕</button>
+</div>

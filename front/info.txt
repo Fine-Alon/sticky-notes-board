@@ -1,0 +1,6 @@
+angular: "^22.1.0"
+Standalone!
+
+Service - NoteService - reliable for note behavior
+
+Styling by TailwindCSS

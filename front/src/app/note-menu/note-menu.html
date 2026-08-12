@@ -1,0 +1,16 @@
+<div
+  class="absolute -right-12 -top-4 w-10 bg-white rounded-lg shadow-xl border border-gray-100 flex flex-col items-center py-2 gap-3 z-50">
+
+  @if(!isColorPaletteOpen){
+  <button (click)="onColorPaletteOpen($event)" class="hover:scale-110 transition-transform"
+    title="change color">🎨</button>
+  }@else{
+  <!-- colors to choice -->
+  <app-colors-palette (colorSelected)="onSelectColor($event)"></app-colors-palette>
+  }
+
+  <!-- divider -->
+  <div class="w-6 h-px bg-gray-200"></div>
+
+  <button (click)="onEditNote($event)" class="hover:scale-110 transition-transform" title="change text">📝</button>
+</div>

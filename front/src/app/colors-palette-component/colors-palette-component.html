@@ -1,0 +1,17 @@
+<div class="flex flex-col gap-1.5 px-1 py-1">
+  <button (click)="$event.stopPropagation(); onSelectColor(NoteColor.YELLOW)"
+    class="w-5 h-5 rounded-full bg-yellow-200 border border-gray-300 hover:scale-125 transition-transform"
+    title="Yellow"></button>
+
+  <button (click)="$event.stopPropagation(); onSelectColor(NoteColor.PINK)"
+    class="w-5 h-5 rounded-full bg-pink-200 border border-gray-300 hover:scale-125 transition-transform"
+    title="Pink"></button>
+
+  <button (click)="$event.stopPropagation(); onSelectColor(NoteColor.BLUE)"
+    class="w-5 h-5 rounded-full bg-blue-200 border border-gray-300 hover:scale-125 transition-transform"
+    title="Blue"></button>
+
+  <button (click)="$event.stopPropagation(); onSelectColor(NoteColor.GREEN)"
+    class="w-5 h-5 rounded-full bg-green-200 border border-gray-300 hover:scale-125 transition-transform"
+    title="Green"></button>
+</div>
