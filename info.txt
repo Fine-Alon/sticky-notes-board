@@ -1,0 +1,18 @@
+PROJECT ARCHITECTURE
+
+FRONTEND: ANGULAR 
+Architecture: Component-based structure with injected Service.
+State Management: RxJS (BehaviorSubject) inside NoteService to store board data.
+HTTP: HttpClient module for all CRUD operations (GET, POST, PUT, DELETE).
+UI & Templates: Angular CDK (DragDropModule) for moving notes.
+
+BACKEND: PYTHON + FASTAPI 
+Framework: FastAPI 
+Database: MongoDB (NoSQL) 
+Data Validation: Pydantic models for strict type checking and data limits.
+Security: python-dotenv for hiding secret environment variables (like MONGO_URL).
+
+HOW THEY COMMUNICATE
+* The Angular Frontend sends asynchronous HTTP requests to the FastAPI Backend.
+* FastAPI receives the request, validates it via Pydantic, and interacts with MongoDB.
+* The Backend returns the result as a JSON response back to the Angular Frontend.
